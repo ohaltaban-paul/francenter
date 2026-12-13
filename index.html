@@ -215,6 +215,15 @@
   .admin-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .admin-form input, .admin-form select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.86rem; }
   .admin-checkbox { display: flex; align-items: center; gap: 5px; font-size: 0.84rem; color: var(--text-muted); }
+  .cat-admin { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .cat-admin h4 { font-family: 'Gowun Batang', serif; font-size: 0.9rem; margin: 0 0 8px; }
+  .cat-admin-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .cat-admin-item { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px 4px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.84rem; }
+  .cat-admin-item i { font-style: normal; color: var(--text-muted); font-size: 0.74rem; margin-right: 4px; }
+  .cat-admin-item button { border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-muted); border-radius: 6px; font-size: 0.72rem; padding: 3px 7px; cursor: pointer; font-family: inherit; }
+  .cat-admin-item button:hover:not(:disabled) { color: var(--text); border-color: var(--accent-2); }
+  .cat-admin-item button:disabled { opacity: 0.35; cursor: default; }
+  .cat-quick { padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.8rem; max-width: 100%; }
   .admin-publish-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
   .publish-status { font-size: 0.82rem; color: var(--text-muted); }
   .publish-status.ok { color: var(--accent-2); font-weight: 700; }
@@ -366,7 +375,7 @@
       <a href="#apply">신청안내</a>
       <a href="#visit">오시는길</a>
     </div>
-    </div>
+  </div>
 </nav>
 
 <main>
@@ -383,12 +392,6 @@
         신학·성경·프란치스칸 영성 과정을 온라인으로도 이수할 수 있도록 프란치스코센터를 열었습니다.
         모바일과 태블릿, PC로 언제 어디서나 공부할 수 있습니다.
       </p>
-      <div class="stats">
-        <div class="stat"><div class="num">130</div><div class="label">개설 강좌</div></div>
-        <div class="stat"><div class="num">3</div><div class="label">전공 과정</div></div>
-        <div class="stat"><div class="num">2·80</div><div class="label">과목당 학점 · 수료 학점</div></div>
-        <div class="stat"><div class="num">무제한</div><div class="label">수강 기간</div></div>
-      </div>
     </div>
   </section>
 
@@ -405,8 +408,8 @@
           <dd>010-8630-6295로 문자·카카오톡, 또는 이메일로 신청해 주시면 클래스코드를 보내드립니다.</dd>
         </div>
         <div class="dl-item">
-          <dt>학점과 수료</dt>
-          <dd>과목당 2학점이며, 80학점 이상 이수하면 졸업장(수료증)이 발급됩니다.</dd>
+          <dt>수료</dt>
+          <dd>80학점 이상 이수하면 졸업장(수료증)이 발급됩니다.</dd>
         </div>
         <div class="dl-item">
           <dt>이수 확인 방식</dt>
@@ -414,7 +417,7 @@
         </div>
         <div class="dl-item">
           <dt>수강 방식</dt>
-          <dd>과목별 청강도 가능하고, 전공(신학·성경·프란치스칸영성)을 정해 체계적으로 이수할 수도 있습니다. 수강 기간은 무제한입니다.</dd>
+          <dd>과목별 청강도 가능하고, 전공(신학·성경·프란치스칸영성)을 정해 체계적으로 이수할 수도 있습니다.</dd>
         </div>
       </dl>
     </div>
@@ -425,7 +428,7 @@
       <div class="section-head">
         <div class="kicker">Majors</div>
         <h2>전공 안내</h2>
-        <p>핵심 과목과 타 전공 자유선택 과목을 합하여 80학점을 이수하면 전공별 수료증이 발급됩니다. 각 과목은 2학점입니다.</p>
+        <p>핵심 과목 40학점 이상 기타 자유선택 과목을 합하여 80학점을 이수하면 전공별 수료증이 발급됩니다.</p>
       </div>
       <div class="majors" id="majorsList"></div>
     </div>
@@ -439,6 +442,7 @@
         <p>과목명이나 담당 교수·수사·수녀 이름으로 검색하고, 분류별로 걸러 볼 수 있습니다.</p>
       </div>
 
+      
       <div class="tool-bar">
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="var(--text-muted)" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round"/></svg>
@@ -451,7 +455,7 @@
       <div class="table-shell">
         <div class="table-scroll">
           <table>
-            <caption class="visually-hidden" style="position:absolute;left:-9999px;">프란치스코센터 개설 강좌 전체 목록</caption>
+            <caption class="visually-hidden" style="position:absolute;left:-9999px;">프란치스코센터 전체 과목 목록</caption>
             <thead>
               <tr>
                 <th scope="col" class="pick-h">담기</th>
@@ -481,22 +485,12 @@
         <table class="price-table">
           <thead><tr><th>구분</th><th style="text-align:right;">금액</th></tr></thead>
           <tbody>
-            <tr><td>일반 수강료 (과목당)</td><td class="amount">80,000원</td></tr>
-            <tr><td>할인 대상 (과목당)</td><td class="amount">50,000원</td></tr>
-            <tr><td>전공 일시불 (40과목)</td><td class="amount">1,800,000원</td></tr>
-            <tr><td>전공 일시불 초과 시 (과목당 추가)</td><td class="amount">50,000원</td></tr>
+            <tr><td>수강료 (과목당)</td><td class="amount">50,000원</td></tr>
           </tbody>
         </table>
         <div class="side-card">
-          <h4>할인 대상</h4>
-          <ul>
-            <li>수도자신학원 졸업생</li>
-            <li>프란치스칸영성학교 졸업생</li>
-            <li>해외선교사</li>
-            <li>재속프란치스코회원</li>
-            <li>프란치스칸 가족 수도자·성직자</li>
-          </ul>
-          <div class="account-line">
+          <h4>입금 안내</h4>
+          <div class="account-line" style="margin-top:0;padding-top:0;border-top:none;">
             입금 계좌 · <span class="bank">하나은행 158-890003-22404</span><br>
             예금주 (재)프란치스꼬회
           </div>
@@ -526,7 +520,6 @@
             <div class="field"><label for="f_org">소속 단체명</label><input id="f_org" type="text" placeholder="예: 재속프란치스코 00 형제회"></div>
             <div class="field"><label for="f_payer">입금자명</label><input id="f_payer" type="text" placeholder="입금 시 사용할 이름"></div>
           </div>
-          <label class="discount-check"><input type="checkbox" id="f_discount"> 할인 대상입니다 (수도자신학원·프란치스칸영성학교 졸업생, 해외선교사, 재속프란치스코회원, 프란치스칸 가족 수도자·성직자)</label>
 
           <div class="action-row">
             <button type="button" class="btn" id="btnCopy">신청 내용 복사</button>
@@ -571,6 +564,8 @@
   </section>
 </main>
 <script type="application/json" id="courses-data">[[1,"가톨릭서간","유충희 대철베드로 신부","NT",0,"","https://youtu.be/e7L6rEqseP0"],[2,"기초신학","강영옥 루치아 교수","THEO",0,"","https://youtu.be/j30-Vq-0ff0"],[3,"축성생활 신학 1","국춘심 방그라시아 수녀","ETC",0,"","https://youtu.be/d8jGvRGqmPk"],[4,"시편의 신학과 영성","임숙희 레지나 교수","OT",0,"","https://youtu.be/fZb0uFYRiLI"],[5,"예언서 입문","김명숙 소피아 교수","OT",0,"","https://youtu.be/ex1jz7TDktA"],[6,"시민 경제","강영선 글라라 교수","ETC",0,"","https://youtu.be/Sl42V6SOgjU"],[7,"다산 정약용의 철학","오수록 프란치스코 수사","PHIL",0,"","https://youtu.be/zdT7FIzbNzE"],[8,"현대신학의 흐름 2","김연희 마크리나 교수","THEO",0,"","https://youtu.be/M0o53y1Zkg0"],[9,"기초윤리신학","심현주 율리아나 교수","THEO",0,"","https://youtu.be/BwP-0ymgW9Y"],[10,"구약성경 입문","이명기 마리아 수녀","OT",0,"","https://youtu.be/3ZtOWfE6PgQ"],[11,"전례학 입문","최종근 파코미오 신부","THEO",0,"","https://youtu.be/ApCjLj1ZzrU"],[12,"신약성경 입문","유충희 대철베드로 신부","NT",0,"","https://youtu.be/9wZnLRhRVdw"],[13,"서양철학사 1","노성숙 로사 교수","PHIL",0,"","https://youtu.be/MZ9Y5KC9qIY"],[14,"서양철학사 2","노성숙 로사 교수","PHIL",0,"","https://youtu.be/u_PEVuUYggM"],[15,"수도생활 역사 1","신명희 엠마 수녀","ETC",0,"","https://youtu.be/wYGTrUuvNgA"],[16,"세계교회사","여진천 폰시아노 신부","PHIL",0,"","https://youtu.be/6NUIoQby8M8"],[17,"교회론","강영옥 루치아 교수","THEO",0,"","https://youtu.be/FX_NT4WuNtQ"],[18,"그리스도론","김연희 마크리나 교수","THEO",0,"","https://youtu.be/1VQi0gshruM"],[19,"역사서 입문","이한석 사도요한 신부","OT",0,"","https://youtu.be/pSrxCAqlEMc"],[20,"관상의 길 1","고계영 바오로 신부","FRAN",0,"","https://youtu.be/ISvggQL5Bn0"],[21,"영성특강 시즌 1","김상욱 요셉 신부 외 다수","ETC",1,"","https://youtu.be/9CJiQKUjyDM?si=yyPauI35my9mc9pj"],[22,"구약의 영성","김명겸 사도요한 신부","OT",0,"","https://youtu.be/aei-mNqUe_Q"],[23,"성서인간학 1","임숙희 레지나 교수","ETC",0,"","https://youtu.be/G2NBpwEw834"],[24,"한국교회사","여진천 폰시아노 신부","PHIL",0,"","https://youtu.be/aIThY08657g"],[25,"모세오경","김명숙 소피아 교수","OT",0,"","https://youtu.be/U-1B6tQkoN8"],[26,"실천윤리신학","심현주 율리아나 교수","THEO",0,"","https://youtu.be/LPi-Yexh8N8"],[27,"영성심리 1","박희정 콜만 수녀","PHIL",0,"","https://youtu.be/NubC2_uM1CM"],[28,"공관복음","유충희 대철베드로 신부","NT",0,"","https://youtu.be/xCn0l1Asnyw"],[29,"영성신학 입문","오상선 바오로 신부","THEO",0,"","https://youtu.be/MJjYrzorq7U"],[30,"축성생활 신학 2","국춘심 방그라시아 수녀","ETC",0,"","https://youtu.be/ayfefJjp8ZU"],[31,"수도생활 역사 2","신명희 엠마 수녀","ETC",0,"","https://youtu.be/H2ZfIZqkK8w"],[32,"요한묵시록 입문","이한석 사도요한 신부","NT",0,"","https://youtu.be/mbZopFcVT7k"],[33,"마리아론","강영옥 루치아 교수","THEO",0,"","https://youtu.be/6RhLZm3M88M"],[34,"신삼위일체론","김연희 마크리나 교수","THEO",0,"","https://youtu.be/e1d8SMRI65s"],[35,"두 프란치스코","김일득 모세 신부","FRAN",0,"","https://youtu.be/QeuUzs9Kt7Y"],[36,"관상의 길 2","고계영 바오로 신부","FRAN",0,"","https://youtu.be/lKeEMeTB1Ys"],[37,"영성특강 시즌 2","손영순 까리따스 수녀 외 다수","ETC",0,"","https://youtu.be/kbDNeqFLEjg"],[38,"신약의 영성","김명겸 사도요한 신부","NT",0,"","https://youtu.be/43RfgLt3TCE"],[39,"성서인간학 2","임숙희 레지나 교수","ETC",0,"","https://youtu.be/Mk7AIsSvhkg?si=1JtBzoqaG1kGjovx"],[40,"철학으로 성경읽기 1","박성호 다미아노 신부","ETC",1,"","https://youtu.be/4Mnw76KgeX0?si=dzIrQFG3kEPr_C6a"],[41,"지혜문학","이명기 마리아 수녀","OT",0,"","https://youtu.be/WQDbP9DlYwc"],[42,"철학으로 성경읽기 2","박성호 다미아노 신부","ETC",0,"","https://youtu.be/LhhhogmVEkQ"],[43,"바오로 서간","박태식 사도요한 신부 (성공회)","NT",0,"","https://youtu.be/7QSNdL5XrbI"],[44,"프란치스코의 글 입문","고계영 바오로 신부","FRAN",0,"글","https://youtu.be/q7UN92HvKig"],[45,"교부학 1","황인수 이냐시오 신부","THEO",0,"","https://youtu.be/DTyyPY3PIN0"],[46,"평신도 신학과 영성","이현주 카타리나 교수","THEO",0,"","https://youtu.be/8DzU_c724Dk"],[47,"요한계 문헌","김명겸 사도요한 신부","NT",0,"","https://youtu.be/Sc4wyE3dOKI"],[48,"생태신학 입문","김석찬 호노리오 신부","THEO",0,"","https://youtu.be/eJI1dQowh9c"],[49,"현대신학의 흐름 1","김연희 마크리나 교수","THEO",0,"","https://youtu.be/0PuiOkuryg8"],[50,"프란치스코의 권고 1","김찬선 레오나르도 신부","FRAN",0,"글","https://youtu.be/UvyWRMiHGVU"],[51,"축성생활신학 3","국춘심 방그라시아 수녀","ETC",0,"","https://youtu.be/cLRwsLY3osw"],[52,"동양철학","오수록 프란치스코 수사","PHIL",0,"","https://youtu.be/f07PPA33P90"],[53,"말씀과 숨","박희전 루케시오 신부","ETC",0,"","https://youtu.be/vzvtwl5A76Q"],[54,"영성심리 2","박희정 콜만 수녀","PHIL",0,"","https://youtu.be/0vo8qu5pLpI"],[55,"프란치스코의 편지글","김일득 모세 신부","FRAN",0,"글","https://youtu.be/Pc6osfWbwL4"],[56,"교부학 2","황인수 이냐시오 신부","THEO",0,"","https://youtu.be/xrQ_Ainyka8"],[57,"프란치스코의 기도문","윤지형 프란치스코 신부","FRAN",0,"글","https://youtu.be/zwwDjLJhbnA"],[58,"여성 신학","강영옥 루치아 교수","THEO",0,"","https://youtu.be/94YH_2JqpXg"],[59,"프란치스칸 생태신학","김석찬 호노리오 신부","FRAN",0,"","https://youtu.be/Q0HckCxlT9E"],[60,"교회법 입문","정윤채 프란치스코 크로체 신부","THEO",0,"","https://youtu.be/7woZTCUec-w"],[61,"프란치스코의 권고 2","김찬선 레오나르도 신부","FRAN",0,"글","https://youtu.be/XNGUED7V168"],[62,"프란치스코의 수도규칙","오상선 바오로 신부","FRAN",0,"글","https://youtu.be/xnXZFHZgEWo"],[63,"프란치스칸 신학 1","이정환 대건안드레아 신부","FRAN",0,"","https://youtu.be/LFGqNxTQ7X4"],[64,"성녀 클라라의 영성","임한욱 루피노 신부","FRAN",0,"","https://youtu.be/Kabe5iYvB_8"],[65,"프란치스칸 역사 1","김일득 모세 신부","FRAN",0,"","https://youtu.be/_BReue0POLc"],[66,"참된 회개의 여정","박장원 필립보 신부","ETC",0,"","https://youtu.be/3_Acxc89i7I"],[67,"프란치스칸 JPIC","김종화 알로이시오 신부","FRAN",0,"","https://youtu.be/j9GE_5RApXQ"],[68,"성 보나벤투라의 생애와 사상","한규희 보나벤투라 신부","FRAN",0,"전기사료","https://youtu.be/eSigyE306kw"],[69,"프란치스칸 영성과 관상 1","이재성 보나벤투라 수사","FRAN",0,"","https://youtu.be/CKLZJ-m4IZo"],[70,"프란치스칸 영성 입문","오상선 바오로 신부","FRAN",0,"","https://youtu.be/rau6BZq6fOc"],[71,"프란치스칸 신학 2","이정환 대건안드레아 신부","FRAN",0,"","https://youtu.be/ZjHHPBoMq4k"],[72,"프란치스코의 전기사료","고계영 바오로 신부","FRAN",0,"전기사료","https://youtu.be/hktCb2UPXPk"],[73,"프란치스칸 역사 2","김일득 모세 신부","FRAN",0,"","https://youtu.be/iueVI29JZpw"],[74,"영적 성장의 길","윤지형 프란치스코 신부","ETC",0,"","https://youtu.be/uNFe7VWS1ek"],[75,"재속프란치스코회 영성","이현주 카타리나 교수","FRAN",0,"","https://youtu.be/gwJltqtpFDo"],[76,"보나벤투라 대전기 해설 1","한규희 보나벤투라 신부","FRAN",0,"전기사료","https://youtu.be/NqN0F-ObbsU"],[77,"프란치스칸 영성과 관상 2","이재성 보나벤투라 수사","FRAN",0,"","https://youtu.be/cniWQ3SPe80"],[78,"육화의 영성","국춘심 방그라시아 수녀","ETC",0,"","https://youtu.be/KDEOc447piE"],[79,"문학과 종교의 대화","황경훈 바오로 교수","ETC",0,"","https://youtu.be/A2uSIBZFLt0"],[80,"떼제의 기도와 영성","신한열 수사 (떼제공동체)","ETC",0,"","https://youtu.be/ptZWXZu4D-0"],[81,"예술과 구원 1","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/EmBywQ3XvKg"],[82,"미사의 영성","심흥보 베드로 신부","THEO",0,"","https://youtu.be/WTCVWFDWwtg"],[83,"프란치스코의 유언","김찬선 레오나르도 신부","FRAN",0,"글","https://youtu.be/NvEMlKl0DYo"],[84,"신앙교육의 기초","김율옥 안젤라 수녀","ETC",0,"","https://youtu.be/_e5Os0VbPLo"],[85,"렉시오디비나 원리와 실제 1","이영근 아우구스티노 신부","ETC",0,"","https://youtu.be/CYKIcqS8sIU"],[86,"로마 최초의 그리스도인","장수희 헬레나 교수","ETC",0,"","https://youtu.be/0dn74FdHYu4"],[87,"보나벤투라 대전기 해설 2","한규희 보나벤투라 신부","FRAN",0,"전기사료","https://youtu.be/uJuY35PktqI"],[88,"역사적 예수 1","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/pkT6qBxejmg"],[89,"해방 신학","한상봉 이시돌 교수","THEO",0,"","https://youtu.be/T5IJ9g6vz38"],[90,"마르코 복음 주석","김근수 요셉 교수","NT",0,"","https://youtu.be/6nnueFKXPjc"],[91,"새롭게 읽는 요한묵시록","배은주 이사악 수녀","NT",0,"","https://youtu.be/zRjda_BzQ3g"],[92,"프란치스칸 경제","김일득 모세 신부","FRAN",0,"","https://youtu.be/tNc55df2YPg"],[93,"고통의 이해 (요한복음 9장)","김명겸 사도요한 신부","NT",0,"","https://youtu.be/zkGE-GTY7a8"],[94,"장자와 프란치스코의 대화","이현숙 아가다 수녀","FRAN",0,"","https://youtu.be/JjGcRBXGOko"],[95,"유가철학의 수양론","오수록 프란치스코 수사","PHIL",0,"","https://youtu.be/_P9sjgLdLVw"],[96,"가톨릭 평화영성","박문수 프란치스코 교수","ETC",0,"","https://youtu.be/PS9JWmEFxeg"],[97,"예술과 구원 2","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/Y1fRPm7n_Ks"],[98,"연민과 자비 — 부르심과 소명 1","박주영 세실리아 수녀","ETC",0,"","https://youtu.be/P2BgitQZ_No"],[99,"예술과 구원 3","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/Fg2NVg2M1WQ"],[100,"렉시오디비나 이론과 실제 2","이영근 아우구스티노 신부","ETC",0,"","https://youtu.be/ulN8B2ZQqqY"],[101,"구약성경과 고대근동의 신화","주원준 토마스아퀴나스 교수","OT",0,"","https://youtu.be/D8ngRMxEJfU"],[102,"마태오 복음 주석","김근수 요셉 교수","NT",0,"","https://youtu.be/S86BnX42uYM"],[103,"렉시오디비나 이론과 실제 3","이영근 아우구스티노 신부","ETC",0,"","https://youtu.be/xeSkPwDAXHg"],[104,"이사야서","황미숙 마리루갈다 수녀","OT",0,"","https://youtu.be/6ra8uC72R6s"],[105,"관상과 실천 1","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/_oanSxMzfuw"],[106,"연민과 자비 — 부르심과 소명 2","박주영 세실리아 수녀","ETC",0,"","https://youtu.be/Z6gG7deLT0Y"],[107,"역사적 예수 2 — 예수의 정체성","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/hcX4ruEBCOg"],[108,"로마서 강해","임숙희 레지나 교수","NT",0,"","https://youtu.be/G1RToyw-8UQ"],[109,"루카 복음 주석","김근수 요셉 교수","NT",0,"","https://youtu.be/CIB6IOOE9Oo"],[110,"탈출기 해설","황미숙 마리루갈다 수녀","OT",0,"","https://youtu.be/TAnmHWzQkX4"],[111,"미사의 신비와 영성","김찬선 레오나르도 신부","THEO",0,"","https://youtu.be/gtAE8AZFfK8"],[112,"역사적 예수 3 — 예수와 민중사건","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/huTbXiQyc8g"],[113,"요한 복음 주석","김근수 요셉 교수","NT",0,"","https://youtu.be/Ni-NV5byqRY"],[114,"필리피서 주해와 영성","임숙희 레지나 교수","NT",0,"","https://youtu.be/e9_Ni9_7hjo"],[115,"연민과 자비 — 부르심과 소명 3","박주영 세실리아 수녀","ETC",0,"","https://youtu.be/vm34L7oU8YU"],[116,"여성의 아들 예수","김근수 요셉 교수","NT",0,"","https://youtu.be/21tQnf3MVT8"],[117,"관상과 실천 2","한상봉 이시돌 교수","ETC",0,"","https://youtu.be/vYM7WXyCrcA"],[118,"가톨릭 노년 영성 1","오상선 바오로 신부","FRAN",0,"","https://youtu.be/tdLpomBcg7s"],[119,"사도행전 주해와 영성","임숙희 레지나 교수","NT",0,"","https://youtu.be/qKBchoVu2uE"],[120,"예수 어록 주석","김근수 요셉 교수","NT",0,"","https://youtu.be/XABjbdUf1KA"],[121,"전환기 프란치스코 사상과 영성","고계영 바오로 신부","FRAN",0,"","https://youtu.be/zm0nxggOzuo"],[122,"가톨릭 노년 영성 2","오상선 바오로 신부","FRAN",0,"","https://youtu.be/wabrcR-iX4s"],[123,"퇴계 이황의 수양론","오수록 프란치스코 수사","PHIL",0,"","https://youtu.be/quHJmO2-n34"],[124,"예수운동 역사와 신학 1","김근수 요셉 교수","NT",0,"","https://youtu.be/c2Jn1C2ktKg"],[125,"성 보나벤투라 영성","고계영 바오로 신부","FRAN",0,"","https://youtu.be/jhk6SZrC6W8"],[126,"향심 기도 1","김경순 아녜스 수녀","ETC",0,"","https://youtu.be/yFeHHPbcW6c"],[127,"에페소서 주해와 영성","임숙희 레지나 교수","NT",0,"","https://youtu.be/b3CVG1Nwy64"],[128,"예수운동 역사와 신학 2","김근수 요셉 교수","NT",0,"","https://youtu.be/yO4JzUpw3ck"],[129,"시간전례(성무일도) 신학과 영성","오상선 바오로 신부","ETC",0,"",""],[130,"가톨릭 노년 영성 3","오상선 바오로 신부","FRAN",0,"","https://youtu.be/kaDLqfobShM"]]</script>
+<script type="application/json" id="cats-data">[["THEO","신학"],["OT","구약"],["NT","신약"],["FRAN","프란치스칸 영성"],["PHIL","철학·인문"],["ETC","영성·선택"]]</script>
+
 
 
 <div class="cart-bar" id="cartBar" hidden>
@@ -591,15 +586,22 @@
 (function () {
   // ---------------- data ----------------
   // [번호, 과목명, 담당, 분류코드, 무료여부, 서브태그]
-  var CAT = {
-    THEO: { label: '신학', order: 1 },
-    OT:   { label: '구약', order: 2 },
-    NT:   { label: '신약', order: 3 },
-    FRAN: { label: '프란치스칸 영성', order: 4 },
-    PHIL: { label: '철학·인문', order: 5 },
-    ETC:  { label: '영성·선택', order: 6 }
-  };
-  var CAT_ORDER = ['THEO', 'OT', 'NT', 'FRAN', 'PHIL', 'ETC'];
+  // 분류 목록은 본문의 cats-data 스크립트에서 읽어옵니다. [분류코드, 분류명] 배열이며 순서가 곧 표시 순서입니다.
+  var DEFAULT_CATS = [['THEO', '신학'], ['OT', '구약'], ['NT', '신약'], ['FRAN', '프란치스칸 영성'], ['PHIL', '철학·인문'], ['ETC', '영성·선택']];
+  var CATS_RAW = null;
+  try { CATS_RAW = JSON.parse(document.getElementById('cats-data').textContent); } catch (e) { CATS_RAW = null; }
+  if (!Array.isArray(CATS_RAW) || !CATS_RAW.length) {
+    CATS_RAW = DEFAULT_CATS.map(function (c) { return [c[0], c[1]]; });
+  }
+  var CAT = {};
+  var CAT_ORDER = [];
+  function rebuildCats() {
+    CAT = {};
+    CAT_ORDER = [];
+    CATS_RAW.forEach(function (c) { CAT[c[0]] = { label: c[1] }; CAT_ORDER.push(c[0]); });
+  }
+  rebuildCats();
+  function catLabel(key) { return CAT[key] ? CAT[key].label : '미분류'; }
 
   // 과목 데이터는 본문의 courses-data 스크립트에서 읽어옵니다.
   // 관리자가 저장하면 이 스크립트 내용이 통째로 갱신되어 다시 게시됩니다.
@@ -623,7 +625,6 @@
   var majorDefs = [
     {
       title: '신학 전공',
-      elective: '타 전공에서 14과목 자유선택',
       groups: [
         { label: '신학 (17)', nums: [2,11,17,18,33,34,60,9,26,29,45,56,58,48,46,49,8] },
         { label: '철학·심리학·역사 (9)', nums: [13,14,52,27,54,16,24,95,123] }
@@ -631,7 +632,6 @@
     },
     {
       title: '성경 전공',
-      elective: '타 전공에서 14과목 자유선택',
       groups: [
         { label: '구약 (10)', nums: [10,25,19,5,41,4,104,110,101,22] },
         { label: '신약 (16)', nums: [38,12,28,43,1,47,108,32,91,90,102,109,113,114,119,127] }
@@ -639,7 +639,6 @@
     },
     {
       title: '프란치스칸 영성 전공',
-      elective: '타 전공에서 7과목 자유선택',
       groups: [
         { label: '영성과 사상 (22)', nums: [29,70,69,77,20,36,59,67,63,71,65,73,92,64,75,46,94,118,122,130,121,125] },
         { label: '프란치스코의 글 (7)', nums: [44,50,61,62,83,55,57] },
@@ -678,8 +677,7 @@
       card.innerHTML =
         '<h3>' + escapeHtml(m.title) + '</h3>' +
         '<div class="major-meta"><span>핵심 과목 <strong>' + total + '</strong>개</span><span>·</span><span>80학점 이수 시 수료증 발급</span></div>' +
-        groupsHtml +
-        '<div class="elective-note">+ ' + escapeHtml(m.elective) + '</div>';
+        groupsHtml;
       majorsList.appendChild(card);
     });
   }
@@ -698,22 +696,24 @@
   // ---------------- catalog tool ----------------
   var filterBar = document.getElementById('filterChips');
   var activeCat = 'ALL';
-  var order = ['ALL'].concat(CAT_ORDER);
-  order.forEach(function (key) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'filter-chip';
-    btn.textContent = key === 'ALL' ? '전체' : CAT[key].label;
-    btn.setAttribute('aria-pressed', key === 'ALL' ? 'true' : 'false');
-    btn.addEventListener('click', function () {
-      activeCat = key;
-      Array.prototype.forEach.call(filterBar.children, function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+  function renderFilters() {
+    if (activeCat !== 'ALL' && !CAT[activeCat]) activeCat = 'ALL';
+    filterBar.innerHTML = '';
+    ['ALL'].concat(CAT_ORDER).forEach(function (key) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.textContent = key === 'ALL' ? '전체' : CAT[key].label;
+      btn.setAttribute('aria-pressed', key === activeCat ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        activeCat = key;
+        renderFilters();
+        renderTable();
       });
-      renderTable();
+      filterBar.appendChild(btn);
     });
-    filterBar.appendChild(btn);
-  });
+  }
+  renderFilters();
 
   var searchInput = document.getElementById('searchInput');
   searchInput.addEventListener('input', renderTable);
@@ -724,8 +724,15 @@
 
   function catOptionsHtml(selectedCat) {
     return CAT_ORDER.map(function (key) {
-      return '<option value="' + key + '"' + (key === selectedCat ? ' selected' : '') + '>' + CAT[key].label + '</option>';
+      return '<option value="' + escapeHtml(key) + '"' + (key === selectedCat ? ' selected' : '') + '>' + escapeHtml(CAT[key].label) + '</option>';
     }).join('');
+  }
+
+  function catCellHtml(c) {
+    if (document.body.classList.contains('admin-mode')) {
+      return '<select class="cat-quick" data-cat-quick="' + c.no + '" aria-label="' + escapeHtml(c.name) + ' 분류 변경">' + catOptionsHtml(c.cat) + '</select>';
+    }
+    return '<span class="cat-tag">' + escapeHtml(catLabel(c.cat)) + '</span>';
   }
 
   function renderTable() {
@@ -764,7 +771,7 @@
         '<td class="no">' + c.no + '</td>' +
         '<td class="name">' + escapeHtml(c.name) + (c.free ? '<span class="free-badge">무료</span>' : '') + (c.sub ? ' <span style="color:var(--text-muted);font-size:0.78rem;">· ' + escapeHtml(c.sub) + '</span>' : '') + (c.url ? ' <a class="preview-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer">▶ 미리보기</a>' : '') + '</td>' +
         '<td class="instr">' + escapeHtml(c.instr) + '</td>' +
-        '<td class="cat"><span class="cat-tag">' + CAT[c.cat].label + '</span></td>' +
+        '<td class="cat">' + catCellHtml(c) + '</td>' +
         '<td class="manage admin-only"><div class="row-actions">' +
           '<button type="button" data-edit-btn="' + c.no + '">수정</button>' +
           '<button type="button" data-delete="' + c.no + '">삭제</button>' +
@@ -791,12 +798,10 @@
   var cartCount = document.getElementById('cartCount');
   var cartChips = document.getElementById('cartChips');
   var costLine = document.getElementById('costLine');
-  var discountBox = document.getElementById('f_discount');
-  var PRICE_NORMAL = 80000;
-  var PRICE_DISCOUNT = 50000;
+  var UNIT_PRICE = 50000;
 
   function currentUnitPrice() {
-    return discountBox.checked ? PRICE_DISCOUNT : PRICE_NORMAL;
+    return UNIT_PRICE;
   }
 
   function updateCartUI() {
@@ -814,12 +819,10 @@
       : '<span class="empty-cart">과목 카탈로그에서 담고 싶은 과목의 체크박스를 선택해 주세요.</span>';
 
     var unit = currentUnitPrice();
-    var label = discountBox.checked ? '할인 대상 기준' : '일반 기준';
     costLine.innerHTML = list.length
-      ? '예상 금액 · ' + list.length + '과목 × ' + unit.toLocaleString('ko-KR') + '원 = <b>' + (list.length * unit).toLocaleString('ko-KR') + '원</b> (' + label + ')'
+      ? '예상 금액 · ' + list.length + '과목 × ' + unit.toLocaleString('ko-KR') + '원 = <b>' + (list.length * unit).toLocaleString('ko-KR') + '원</b>'
       : '';
   }
-  discountBox.addEventListener('change', updateCartUI);
 
   function toggleCourse(no, on) {
     if (on) selected.add(no); else selected.delete(no);
@@ -870,7 +873,6 @@
       '이메일 주소: ' + (email || '-'),
       '소속 단체명: ' + (org || '-'),
       '입금자명: ' + (payer || '-'),
-      '할인 대상: ' + (discountBox.checked ? '예' : '아니오'),
       '예상 금액: ' + list.length + '과목 × ' + unit.toLocaleString('ko-KR') + '원 = ' + amount.toLocaleString('ko-KR') + '원'
     ].join('\n');
   }
